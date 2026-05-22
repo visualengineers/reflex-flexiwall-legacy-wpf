@@ -399,3 +399,6 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+documentation/
+lib/Kinect_1_8/Microsoft.Kinect.xml

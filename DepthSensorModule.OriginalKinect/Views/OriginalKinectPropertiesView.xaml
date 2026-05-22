@@ -1,0 +1,25 @@
+﻿<UserControl x:Class="DepthSensorModule.OriginalKinect.Views.OriginalKinectPropertiesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" >
+    <StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="5, 0, 5, 5">
+            <Label Width="90" Content="Frame Width:"/>
+            <TextBox IsEnabled="False" Width="50" Text="{Binding FrameWidth, Mode=OneWay}"/>
+            <Label Width="90" Content="Frame Height:"/>
+            <TextBox IsEnabled="False" Width="50" Text="{Binding FrameHeight, Mode=OneWay}"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="5,0, 5, 5">
+            <Label Width="90" Content="Min Depth:"/>
+            <TextBox IsEnabled="False" Width="50" Text="{Binding MinDepth, Mode=OneWay}"/>
+            <Label Width="90" Content="Max Depth:"/>
+            <TextBox IsEnabled="False" Width="50" Text="{Binding MaxDepth, Mode=OneWay}"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="5,0, 5, 5">
+            <Label Width="90" Content="Frame Number:"/>
+            <TextBox IsEnabled="False" Width="50" Text="{Binding FrameNumber, Mode=OneWay}"/>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

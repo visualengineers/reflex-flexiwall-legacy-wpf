@@ -1,0 +1,180 @@
+﻿<UserControl x:Class="FlexiWallWPF.Controls.PropertyPanelKinect"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:viewModel="clr-namespace:FlexiWallWPF.ViewModel"
+             xmlns:converter="clr-namespace:FlexiWallWPF.Converter"
+             mc:Ignorable="d" 
+             d:DesignHeight="900" d:DesignWidth="250" d:DataContext="{d:DesignInstance viewModel:FlexiWallViewModel}">
+    <UserControl.Resources>
+        <converter:FloatToStringConverter x:Key="FloatConv"/>
+    </UserControl.Resources>
+    
+    <StackPanel>
+        <Grid Margin="14,10,10,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="20"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <CheckBox Grid.Row="0" Grid.Column="0"  IsChecked="{Binding ShowDepth, Mode=TwoWay}" >
+                 <Label Content="Show Depth"/>
+             </CheckBox>
+             <CheckBox Grid.Row="0" Grid.Column="1"  IsChecked="{Binding InterpolateDepthLayers, Mode=TwoWay}">
+                 <Label Content="Blend Textures"/>
+             </CheckBox>
+            <CheckBox Grid.Row="1" Grid.Column="0"  IsChecked="{Binding ShowVectorField, Mode=TwoWay}">
+                <Label Content="Show Vectors"/>
+            </CheckBox>
+            <CheckBox Grid.Row="1" Grid.Column="1"  IsChecked="{Binding ShowExtrema, Mode=TwoWay}">
+                <Label Content="Show Extrema"/>
+            </CheckBox>
+        </Grid>
+        <Grid Margin="10,10,10,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="30"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="4*" />
+                <ColumnDefinition Width="6*" MinWidth="100" />
+                <ColumnDefinition Width="*" MinWidth="45" />
+            </Grid.ColumnDefinitions>
+            <Label Grid.Row="0" Grid.Column="0" Width="70" Content="Min Depth:"/>
+            <Slider Grid.Row="0" Grid.Column="1" Minimum="0" Maximum="1" TickFrequency="0.05" IsSnapToTickEnabled="True"  SmallChange="0.05" LargeChange="0.1" Value="{Binding MinDepth, Mode=TwoWay}" Margin="10,5,0,0"/>
+            <Label Grid.Row="0" Grid.Column="2" Content="{Binding MinDepth, ConverterParameter=2, Converter={StaticResource FloatConv}}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+            
+            <Label Grid.Row="1" Grid.Column="0" Width="70" Content="Max Depth:"/>
+            <Slider Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="1" TickFrequency="0.05" IsSnapToTickEnabled="True" SmallChange="0.05" LargeChange="0.1" Value="{Binding MaxDepth, Mode=TwoWay}" Margin="10,5,0,0" />
+            <Label Grid.Row="1" Grid.Column="2" Content="{Binding MaxDepth, ConverterParameter=2, Converter={StaticResource FloatConv}}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+            
+            <Label Grid.Row="2" Grid.Column="0" Width="70" Content="Blur Depth:"/>
+            <Slider Grid.Row="2" Grid.Column="1" Minimum="0" Maximum="8" TickFrequency="1.0" IsSnapToTickEnabled="True"  SmallChange="1" LargeChange="2" Value="{Binding BlurRadius, Mode=TwoWay}" Margin="10,5,0,0"/>
+            <Label Grid.Row="2" Grid.Column="2" Content="{Binding BlurRadius, ConverterParameter=0, Converter={StaticResource FloatConv}}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+
+            <Label Grid.Row="3" Grid.Column="0" Width="70" Content="Confidence:"/>
+            <Slider Grid.Row="3" Grid.Column="1" Minimum="1" Maximum="50" TickFrequency="1" IsSnapToTickEnabled="True"  SmallChange="1" LargeChange="1" Value="{Binding KinectVm.VectorFieldVM.ConfidenceValue, Mode=TwoWay}" Margin="10,5,0,0"/>
+            <Label Grid.Row="3" Grid.Column="2" Content="{Binding KinectVm.VectorFieldVM.ConfidenceValue, ConverterParameter=2, Converter={StaticResource FloatConv}}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+
+            <Label Grid.Row="4" Grid.Column="0" Width="70" Content="Max Epsilon:"/>
+            <Slider Grid.Row="4" Grid.Column="1" Minimum="100" Maximum="1000" TickFrequency="1" IsSnapToTickEnabled="True"  SmallChange="1" LargeChange="2" Value="{Binding KinectVm.VectorFieldVM.MaxEpsilonEValue, Mode=TwoWay}" Margin="10,5,0,0"/>
+            <Label Grid.Row="4" Grid.Column="2" Content="{Binding KinectVm.VectorFieldVM.MaxEpsilonEValue, ConverterParameter=2, Converter={StaticResource FloatConv}}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+
+            <Label Grid.Row="5" Grid.Column="0" Width="70" Content="Max V length:"/>
+            <Slider Grid.Row="5" Grid.Column="1" Minimum="1" Maximum="1000" TickFrequency="1" IsSnapToTickEnabled="True"  SmallChange="1" LargeChange="2" Value="{Binding KinectVm.VectorFieldVM.MaxVectorLength, Mode=TwoWay}" Margin="10,5,0,0"/>
+            <Label Grid.Row="5" Grid.Column="2" Content="{Binding KinectVm.VectorFieldVM.MaxVectorLength, ConverterParameter=2, Converter={StaticResource FloatConv}}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+
+            <Label Grid.Row="6" Grid.Column="0" Width="70" Content="Min V length:"/>
+            <Slider Grid.Row="6" Grid.Column="1" Minimum="1" Maximum="200" TickFrequency="1" IsSnapToTickEnabled="True"  SmallChange="1" LargeChange="10" Value="{Binding KinectVm.VectorFieldVM.MinVectorLength, Mode=TwoWay}" Margin="10,5,0,0"/>
+            <Label Grid.Row="6" Grid.Column="2" Content="{Binding KinectVm.VectorFieldVM.MinVectorLength, ConverterParameter=2, Converter={StaticResource FloatConv}}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+        </Grid>
+
+        <StackPanel Visibility="{Binding KinectVm.SensorConnected, Converter={StaticResource BoolConv}}">
+            <Label Margin="10,5,0,0" Content="Kinect Options:"/>
+            <Grid Margin="14,5,10,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="20"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <CheckBox Grid.Row="0" Grid.Column="0" IsChecked="{Binding KinectVm.IsNearModeActive, Mode=TwoWay}">
+                    <Label Content="Near Mode"/>
+                </CheckBox>
+                <CheckBox Grid.Row="0" Grid.Column="1" IsChecked="{Binding KinectVm.ScaleDepthValues, Mode=TwoWay}">
+                    <Label Content="Scale Depth"/>
+                </CheckBox>
+                <CheckBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" IsChecked="{Binding KinectVm.ShowCPUDepthImage, Mode=TwoWay}" >
+                    <Label Content="Show CPU Depth Image"/>
+                </CheckBox>
+            </Grid>
+            <Grid Margin="10,10,10,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="4*" />
+                    <ColumnDefinition Width="6*" MinWidth="100" />
+                    <ColumnDefinition Width="*" MinWidth="45" />
+                </Grid.ColumnDefinitions>
+
+                <Label Grid.Row="0" Grid.Column="0"  Width="70" Content="Tilt Angle:"/>
+                <Slider Grid.Row="0" Grid.Column="1" Minimum="-27" Maximum="27" TickFrequency="1" IsSnapToTickEnabled="True"  SmallChange="1" LargeChange="6" Value="{Binding KinectVm.ElevationAngle, Mode=TwoWay}" Margin="10,5,0,0" />
+                <Label Grid.Row="0" Grid.Column="2" Content="{Binding KinectVm.ElevationAngle}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+
+                <Label Grid.Row="1" Grid.Column="0" Width="70" Content="Position Threshold:"/>
+                <Slider Grid.Row="1" Grid.Column="1" Minimum="10" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True"  SmallChange="1" LargeChange="10" Value="{Binding KinectVm.PositionThreshold, Mode=TwoWay}" Margin="10,5,0,0" />
+                <Label Grid.Row="1" Grid.Column="2" Content="{Binding KinectVm.PositionThreshold}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+
+                <Label Grid.Row="2" Grid.Column="0" Width="70" Content="Push Pull Threshold:"/>
+                <Slider Grid.Row="2" Grid.Column="1" Minimum="0" Maximum="255" TickFrequency="5" IsSnapToTickEnabled="True"  SmallChange="1" LargeChange="10" Value="{Binding KinectVm.PushPullThreshold, Mode=TwoWay}" Margin="10,5,0,0" />
+                <Label Grid.Row="2" Grid.Column="2" Content="{Binding KinectVm.PushPullThreshold}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+
+                <Label Grid.Row="3" Grid.Column="0" Width="70" Content="Max-Min Treshold:"/>
+                <Slider Grid.Row="3" Grid.Column="1" Minimum="0" Maximum="255" TickFrequency="5" IsSnapToTickEnabled="True"  SmallChange="1" LargeChange="10" Value="{Binding KinectVm.MaxMinDifferenceThreshold, Mode=TwoWay}" Margin="10,5,0,0" />
+                <Label Grid.Row="3" Grid.Column="2" Content="{Binding KinectVm.MaxMinDifferenceThreshold}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+
+                <Label Grid.Row="4" Grid.Column="0" Width="70" Content="Scale X"/>
+                <Slider Grid.Row="4" Grid.Column="1" Minimum="100" Maximum="600" TickFrequency="5" IsSnapToTickEnabled="True"  SmallChange="1" LargeChange="10" Value="{Binding KinectVm.ScaleKinectImgXSliderValue, Mode=TwoWay}" Margin="10,5,0,0" />
+                <Label Grid.Row="4" Grid.Column="2" Content="{Binding KinectVm.ScaleKinectImgX}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+
+                <Label Grid.Row="5" Grid.Column="0" Width="70" Content="Scale Y:"/>
+                <Slider Grid.Row="5" Grid.Column="1" Minimum="100" Maximum="600" TickFrequency="5" IsSnapToTickEnabled="True"  SmallChange="1" LargeChange="10" Value="{Binding KinectVm.ScaleKinectImgYSliderValue, Mode=TwoWay}" Margin="10,5,0,0"/>
+                <Label Grid.Row="5" Grid.Column="2" Content="{Binding KinectVm.ScaleKinectImgY}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+
+                <Label Grid.Row="6" Grid.Column="0" Width="70" Content="Offset X"/>
+                <Slider Grid.Row="6" Grid.Column="1" Minimum="-300" Maximum="600" TickFrequency="5" IsSnapToTickEnabled="True"  SmallChange="1" LargeChange="10" Value="{Binding KinectVm.OffsetKinectImgX, Mode=TwoWay}" Margin="10,5,0,0" />
+                <Label Grid.Row="6" Grid.Column="2" Content="{Binding KinectVm.OffsetKinectImgX}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+
+                <Label Grid.Row="7" Grid.Column="0" Width="70" Content="Offset Y:"/>
+                <Slider Grid.Row="7" Grid.Column="1" Minimum="-300" Maximum="600" TickFrequency="5" IsSnapToTickEnabled="True"  SmallChange="1" LargeChange="10" Value="{Binding KinectVm.OffsetKinectImgY, Mode=TwoWay}" Margin="10,5,0,0"/>
+                <Label Grid.Row="7" Grid.Column="2" Content="{Binding KinectVm.OffsetKinectImgY}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+
+                <CheckBox Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="3" IsChecked="{Binding KinectVm.ScaleFromCenter, Mode=TwoWay}" Margin="3,0" VerticalContentAlignment="Center">
+                    <Label Content="Scale Depth Image from Center"/>
+                </CheckBox>
+
+                <Label Grid.Row="9" Grid.Column="0" Width="70" Content="Min Depth:"/>
+                <Slider Grid.Row="9" Grid.Column="1" Minimum="0" Maximum="255" TickFrequency="5" IsSnapToTickEnabled="True"  SmallChange="1" LargeChange="10" Value="{Binding KinectVm.MinDepthTouch, Mode=TwoWay}" Margin="10,5,0,0"/>
+                <Label Grid.Row="9" Grid.Column="2" Content="{Binding KinectVm.MinDepthTouch}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+
+                <Label Grid.Row="10" Grid.Column="0" Width="70" Content="Max Depth:"/>
+                <Slider Grid.Row="10" Grid.Column="1" Minimum="0" Maximum="255" TickFrequency="5" IsSnapToTickEnabled="True"  SmallChange="1" LargeChange="10" Value="{Binding KinectVm.MaxDepthTouch, Mode=TwoWay}" Margin="10,5,0,0"/>
+                <Label Grid.Row="10" Grid.Column="2" Content="{Binding KinectVm.MaxDepthTouch}" Foreground="{DynamicResource SpecialColorBrush}" HorizontalAlignment="Right"/>
+
+            </Grid>
+            <Grid Margin="10,10,10,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button Grid.Row="0" Grid.Column="0"  Margin="0,0,5,0" Command="{Binding SaveSettingsCmd}" CommandParameter="Save">Save Settings</Button>
+                <Button Grid.Row="0" Grid.Column="1"  Margin="5,0,0,0" Command="{Binding StartCalibrationCmd}">Start Calibration</Button>
+            </Grid>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

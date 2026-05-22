@@ -1,0 +1,29 @@
+﻿<Grid x:Class="ZUIFramework.Views.ZoomLens"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:util="clr-namespace:ZUIFramework.Util"
+             xmlns:shaderLibrary="clr-namespace:ShaderLibrary;assembly=ShaderLibrary"
+             mc:Ignorable="d"
+             x:Name="ZoomGrid" Visibility="Visible" Background="Aquamarine">
+
+    <!-- Zoom Effekt Data sent to ShaderLibrary -->
+    <Grid.Effect>
+        <shaderLibrary:ZoomEffect ShowDepth="{Binding ShowDepth}" TextureWidth="{Binding Image.Width}" TextureHeight="{Binding Image.Height}" LensCenterX="{Binding CenterPoint.X, UpdateSourceTrigger=PropertyChanged}" LensCenterY="{Binding CenterPoint.Y, UpdateSourceTrigger=PropertyChanged}">
+            <shaderLibrary:ZoomEffect.Image_Layer>
+                <ImageBrush ImageSource="{Binding Image}" Stretch="UniformToFill" RenderOptions.CachingHint="Cache" RenderOptions.BitmapScalingMode="HighQuality"/>
+            </shaderLibrary:ZoomEffect.Image_Layer>
+        </shaderLibrary:ZoomEffect>
+    </Grid.Effect>
+
+    <!-- Simulate Depth Image from current ActionPoint -->
+    <util:SimulationDepthImage Width="{Binding Image.Width}" Height="{Binding Image.Height}">
+        <util:SimulationDepthImage.RenderTransform>
+            <TranslateTransform X="{Binding TransformCenterPoint.X}" Y="{Binding TransformCenterPoint.Y}" />
+        </util:SimulationDepthImage.RenderTransform>
+    </util:SimulationDepthImage>
+
+    <!-- Depth Image from Kinect -->
+    <Image Stretch="UniformToFill" Visibility="{Binding KinectVm.SensorConnected, Converter={StaticResource BoolConv}}" Source="{Binding KinectVm.DepthImage}" RenderOptions.CachingHint="Cache" RenderOptions.BitmapScalingMode="LowQuality"/>
+</Grid>

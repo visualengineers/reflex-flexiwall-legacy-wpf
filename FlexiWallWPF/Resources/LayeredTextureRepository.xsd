@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="LayeredTextureRepository" nillable="true" type="LayeredTextureRepository" />
+  <xs:complexType name="LayeredTextureRepository">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="TextureResources" type="ArrayOfLayeredTextureResource" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfLayeredTextureResource">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LayeredTextureResource" nillable="true" type="LayeredTextureResource" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="LayeredTextureResource">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="Formats" type="ArrayOfString" />
+      <xs:element minOccurs="1" maxOccurs="1" name="Textures" type="ArrayOfString" />
+    </xs:sequence>
+    <xs:attribute name="Name" type="xs:string" />
+    <xs:attribute name="Folder" type="xs:string" />
+    <xs:attribute name="ShowLegend" type="xs:boolean" />
+  </xs:complexType>
+  <xs:complexType name="ArrayOfString">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="string" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LayeredTextureRepository xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <TextureResources>
+    <LayeredTextureResource Name="Depth of Field" Folder="Resources/DoF" ShowLegend="false">
+      <Formats>
+        <string>720p</string>
+        <string>800p</string>
+        <string>1080p</string>
+      </Formats>
+      <Textures>
+        <string>focus_01.jpg</string>
+        <string>focus_02.jpg</string>
+        <string>focus_03.jpg</string>
+        <string>focus_04.jpg</string>
+        <string>focus_05.jpg</string>
+        <string>focus_06.jpg</string>
+        <string>focus_07.jpg</string>
+      </Textures>
+    </LayeredTextureResource>
+    <LayeredTextureResource Name="HDR Lighting" Folder="Resources/Light" ShowLegend="false">
+      <Formats>
+        <string>720p</string>
+        <string>800p</string>
+        <string>1080p</string>
+      </Formats>
+      <Textures>
+        <string>light_01.jpg</string>
+        <string>light_02.jpg</string>
+        <string>light_03.jpg</string>
+        <string>light_04.jpg</string>
+        <string>light_05.jpg</string>
+        <string>light_06.jpg</string>
+        <string>light_07.jpg</string>
+      </Textures>
+    </LayeredTextureResource>
+    <LayeredTextureResource Name="Zoom" Folder="Resources/Zoom" ShowLegend="false">
+      <Formats>
+        <string>720p</string>
+        <string>800p</string>
+        <string>1080p</string>
+      </Formats>
+      <Textures>
+        <string>01.jpg</string>
+        <string>02.jpg</string>
+        <string>03.jpg</string>
+        <string>04.jpg</string>
+        <string>05.jpg</string>
+        <string>06.jpg</string>
+        <string>07.jpg</string>
+      </Textures>
+    </LayeredTextureResource>
+    <LayeredTextureResource Name="Calibration" Folder="Resources/Calibration" ShowLegend="false">
+      <Formats>
+        <string>720p</string>
+        <string>800p</string>
+        <string>1080p</string>
+      </Formats>
+      <Textures>
+        <string>Calib_00.png</string>
+        <string>Calib_01.png</string>
+        <string>Calib_02.png</string>
+        <string>Calib_03.png</string>
+        <string>Calib_04.png</string>
+        <string>Calib_05.png</string>
+        <string>Calib_06.png</string>
+      </Textures>
+    </LayeredTextureResource>
+  </TextureResources>
+</LayeredTextureRepository>

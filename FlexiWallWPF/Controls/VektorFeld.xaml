@@ -1,0 +1,15 @@
+﻿<UserControl x:Class="FlexiWallWPF.Controls.VektorFeld"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:viewModel="clr-namespace:FlexiWallWPF.ViewModel"
+             xmlns:fastDrawingUtilityLibrary="clr-namespace:FastDrawingUtilityLibrary;assembly=FastDrawingUtilityLibrary"
+             mc:Ignorable="d" 
+             d:DesignHeight="480" d:DesignWidth="640" DataContextChanged="OnContextChanged" Visibility="{Binding VectorFieldOverlayVisibility}"
+             d:DataContext="{d:DesignInstance viewModel:FlexiWallViewModel}">
+    <Canvas>
+        <Canvas x:Name="DrawingCanvas" Background="#00000000"/>
+        <fastDrawingUtilityLibrary:VectorFieldVisuals x:Name="VectorVisuals" Brush="Red"/>
+    </Canvas>
+</UserControl>
